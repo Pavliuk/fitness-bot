@@ -53,7 +53,10 @@ adb shell settings put secure enabled_accessibility_services $PKG/$PKG.BlockerSe
 adb shell settings put secure accessibility_enabled 1
 sleep 4
 echo "a11y 4s after enable: $(adb shell settings get secure enabled_accessibility_services)"
-adb shell dumpsys accessibility | grep -iE "Bound services|Enabled services|scrollstop" | head -10 || true
+echo "--- crash buffer ---"; adb logcat -d -b crash | tail -40 || true
+echo "--- a11y log ---"; adb logcat -d | grep -E "AccessibilityManagerService|AccessibilityUserState|AccessibilityServiceConnection|scrollstop" | grep -v PrefCtrl | tail -40 || true
+echo "--- dumpsys installed ---"; adb shell dumpsys accessibility | grep -iE "installed|scrollstop|crashed" | head -20 || true
+echo "--- end diag ---"
 launch; shot 3-on-light
 
 # 3b. Scroll down, then the breathing pause preview
