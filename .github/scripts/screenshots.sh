@@ -32,7 +32,8 @@ launch; shot 1-off-light
 tap_id openSettings; shot 2-consent
 adb shell input keyevent KEYCODE_BACK || true
 
-# 3. Limiter on, 30 min limit, 12 min used
+# 3. Limiter on, 30 min limit, 12 min used.
+# Note: no force-stop after enabling the service: Android turns off a force-stopped app's accessibility service.
 TODAY=$(adb shell date +%F | tr -d '\r')
 cat > /tmp/prefs.xml <<XML
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
@@ -51,28 +52,19 @@ adb push /tmp/prefs.xml /data/local/tmp/prefs.xml >/dev/null
 adb shell "run-as $PKG sh -c 'mkdir -p shared_prefs && cp /data/local/tmp/prefs.xml shared_prefs/scrollstop.xml'"
 adb shell settings put secure enabled_accessibility_services $PKG/$PKG.BlockerService
 adb shell settings put secure accessibility_enabled 1
-sleep 4
-echo "a11y 4s after enable: $(adb shell settings get secure enabled_accessibility_services)"
-echo "--- crash buffer ---"; adb logcat -d -b crash | tail -40 || true
-echo "--- a11y log ---"; adb logcat -d | grep -E "AccessibilityManagerService|AccessibilityUserState|AccessibilityServiceConnection|scrollstop" | grep -v PrefCtrl | tail -40 || true
-echo "--- dumpsys installed ---"; adb shell dumpsys accessibility | grep -iE "installed|scrollstop|crashed" | head -20 || true
-echo "--- end diag ---"
-launch; shot 3-on-light
+sleep 2
+adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 3; shot 3-on-light
 
 # 3b. Scroll down, then the breathing pause preview
 adb shell input swipe 540 1800 540 500 300; sleep 1; shot 6-scrolled-light
 tap_id pauseTry; sleep 3; shot 7-pause-light
 adb shell input keyevent KEYCODE_BACK; sleep 1
-echo "a11y after light: $(adb shell settings get secure enabled_accessibility_services)"
 
 # 4. Same in dark theme (no force-stop: that would also stop the accessibility service)
 adb shell cmd uimode night yes
 sleep 2
-adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 3; shot 4-on-dark
-echo "a11y after dark: $(adb shell settings get secure enabled_accessibility_services)"
-echo "--- logcat ---"
-adb logcat -d | grep -iE "AndroidRuntime|FATAL|Accessibility|BlockerService|a11y" | grep -viE "ImeTracker|InputMethod" | tail -60 || true
-echo "--- end logcat ---"
+adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 3
+adb shell input swipe 540 600 540 2000 300; sleep 1; shot 4-on-dark
 
 # 4b. Pause in dark
 adb shell input swipe 540 1800 540 500 300; sleep 1
