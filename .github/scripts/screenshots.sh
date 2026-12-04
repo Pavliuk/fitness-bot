@@ -52,11 +52,16 @@ adb shell "run-as $PKG sh -c 'mkdir -p shared_prefs && cp /data/local/tmp/prefs.
 adb shell settings put secure enabled_accessibility_services $PKG/$PKG.BlockerService
 adb shell settings put secure accessibility_enabled 1
 launch; shot 3-on-light
+echo "a11y after light: $(adb shell settings get secure enabled_accessibility_services)"
 
 # 4. Same in dark theme (no force-stop: that would also stop the accessibility service)
 adb shell cmd uimode night yes
 sleep 2
 adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 3; shot 4-on-dark
+echo "a11y after dark: $(adb shell settings get secure enabled_accessibility_services)"
+echo "--- logcat ---"
+adb logcat -d | grep -iE "scrollstop|AndroidRuntime|FATAL|AccessibilityManagerService" | tail -40 || true
+echo "--- end logcat ---"
 
 # 5. Consent dialog, dark
 adb shell settings delete secure enabled_accessibility_services
