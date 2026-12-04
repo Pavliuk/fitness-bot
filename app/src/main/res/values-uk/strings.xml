@@ -3,15 +3,7 @@
     <string name="service_label">ScrollStop – обмеження коротких відео</string>
     <string name="service_description">Визначає, коли відкрито Instagram Reels, YouTube Shorts або TikTok, і виходить звідти, якщо вони заблоковані або денний ліміт вичерпано. Нічого не збирає, не зберігає і нікуди не надсилає.</string>
 
-    <string name="status_on">✅ Обмеження увімкнене</string>
-    <string name="status_off">⚠️ Обмеження вимкнене. Натисніть кнопку нижче й увімкніть ScrollStop.</string>
     <string name="open_settings">Увімкнути обмеження</string>
-    <string name="switch_instagram">Обмежувати Instagram Reels</string>
-    <string name="switch_youtube">Обмежувати YouTube Shorts</string>
-    <string name="switch_tiktok">Обмежувати TikTok</string>
-    <string name="limit_label">Денний ліміт, хвилин (0 — завжди заблоковано)</string>
-    <string name="usage_limit">Сьогодні використано: %1$d з %2$d хв</string>
-    <string name="usage_blocked">Режим: завжди заблоковано</string>
     <string name="restricted_hint">Android 13+: якщо ScrollStop сірий («Обмежене налаштування»), відкрийте Налаштування → Додатки → ScrollStop → ⋮ → «Дозволити обмежені налаштування» й увімкніть ще раз.</string>
     <string name="privacy_button">Політика конфіденційності</string>
 
@@ -29,4 +21,18 @@
     <string name="toast_reels">Reels заблоковано</string>
     <string name="toast_shorts">Shorts заблоковано</string>
     <string name="toast_tiktok">TikTok заблоковано</string>
+
+    <string name="status_pill_on">● Активно</string>
+    <string name="status_pill_off">● Вимкнено</string>
+    <string name="hero_title_on">Час під контролем</string>
+    <string name="hero_title_off">Обмеження вимкнене</string>
+    <string name="hero_caption_limit">з %1$d хв сьогодні</string>
+    <string name="hero_caption_blocked">хвилин на день</string>
+    <string name="section_apps">Додатки</string>
+    <string name="section_limit">Денний ліміт</string>
+    <string name="sub_tiktok">Увесь додаток</string>
+    <string name="limit_unit">хвилин на день</string>
+    <string name="limit_unit_blocked">завжди заблоковано</string>
+    <string name="limit_less">Менше</string>
+    <string name="limit_more">Більше</string>
 </resources>

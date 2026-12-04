@@ -4,63 +4,71 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.content.ComponentName
 import android.content.Intent
-import android.graphics.Color
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.provider.Settings
-import android.text.Editable
-import android.text.TextWatcher
 import android.view.View
-import android.widget.Button
-import android.widget.EditText
 import android.widget.Switch
 import android.widget.TextView
 
 class MainActivity : Activity() {
 
-    private lateinit var status: TextView
-    private lateinit var usage: TextView
-    private lateinit var declined: TextView
+    private lateinit var statusPill: TextView
+    private lateinit var ring: RingView
+    private lateinit var heroValue: TextView
+    private lateinit var heroCaption: TextView
+    private lateinit var heroTitle: TextView
+    private lateinit var openSettings: View
+    private lateinit var declined: View
+    private lateinit var limitValue: TextView
+    private lateinit var limitUnit: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        status = findViewById(R.id.status)
-        usage = findViewById(R.id.usage)
+        statusPill = findViewById(R.id.statusPill)
+        ring = findViewById(R.id.ring)
+        heroValue = findViewById(R.id.heroValue)
+        heroCaption = findViewById(R.id.heroCaption)
+        heroTitle = findViewById(R.id.heroTitle)
+        openSettings = findViewById(R.id.openSettings)
         declined = findViewById(R.id.declined)
+        limitValue = findViewById(R.id.limitValue)
+        limitUnit = findViewById(R.id.limitUnit)
 
-        findViewById<Button>(R.id.openSettings).setOnClickListener { requestAccessibility() }
-        findViewById<Button>(R.id.privacy).setOnClickListener { showPrivacyPolicy() }
+        openSettings.setOnClickListener { requestAccessibility() }
+        findViewById<View>(R.id.privacy).setOnClickListener { showPrivacyPolicy() }
 
-        findViewById<Switch>(R.id.switchInstagram).apply {
-            isChecked = Prefs.instagram(this@MainActivity)
-            setOnCheckedChangeListener { _, v -> Prefs.setInstagram(this@MainActivity, v) }
-        }
-        findViewById<Switch>(R.id.switchYoutube).apply {
-            isChecked = Prefs.youtube(this@MainActivity)
-            setOnCheckedChangeListener { _, v -> Prefs.setYoutube(this@MainActivity, v) }
-        }
+        bindSwitch(R.id.switchInstagram, Prefs.instagram(this)) { Prefs.setInstagram(this, it) }
+        bindSwitch(R.id.switchYoutube, Prefs.youtube(this)) { Prefs.setYoutube(this, it) }
+        bindSwitch(R.id.switchTiktok, Prefs.tiktok(this)) { Prefs.setTiktok(this, it) }
 
-        findViewById<Switch>(R.id.switchTiktok).apply {
-            isChecked = Prefs.tiktok(this@MainActivity)
-            setOnCheckedChangeListener { _, v -> Prefs.setTiktok(this@MainActivity, v) }
-        }
-
-        findViewById<EditText>(R.id.limitInput).apply {
-            setText(Prefs.limitMinutes(this@MainActivity).toString())
-            addTextChangedListener(object : TextWatcher {
-                override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
-                override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
-                override fun afterTextChanged(s: Editable?) {
-                    Prefs.setLimitMinutes(this@MainActivity, s?.toString()?.toIntOrNull() ?: 0)
-                    refresh()
-                }
-            })
-        }
+        findViewById<View>(R.id.limitMinus).setOnClickListener { stepLimit(-1) }
+        findViewById<View>(R.id.limitPlus).setOnClickListener { stepLimit(+1) }
     }
 
     override fun onResume() {
         super.onResume()
+        refresh()
+    }
+
+    private fun bindSwitch(id: Int, checked: Boolean, save: (Boolean) -> Unit) {
+        findViewById<Switch>(id).apply {
+            isChecked = checked
+            setOnCheckedChangeListener { _, v -> save(v) }
+        }
+    }
+
+    /** Moves the daily limit to the previous/next preset. */
+    private fun stepLimit(direction: Int) {
+        val current = Prefs.limitMinutes(this)
+        val next = if (direction > 0) {
+            LIMIT_STEPS.firstOrNull { it > current } ?: LIMIT_STEPS.last()
+        } else {
+            LIMIT_STEPS.lastOrNull { it < current } ?: 0
+        }
+        Prefs.setLimitMinutes(this, next)
         refresh()
     }
 
@@ -95,18 +103,32 @@ class MainActivity : Activity() {
     }
 
     private fun refresh() {
-        if (isServiceEnabled()) {
-            status.setText(R.string.status_on)
-            status.setBackgroundColor(Color.parseColor("#E8F5E9"))
-        } else {
-            status.setText(R.string.status_off)
-            status.setBackgroundColor(Color.parseColor("#FFEBEE"))
-        }
+        val on = isServiceEnabled()
+        val accent = getColor(R.color.accent)
+
+        statusPill.setText(if (on) R.string.status_pill_on else R.string.status_pill_off)
+        statusPill.setTextColor(getColor(if (on) R.color.good else R.color.accent))
+        statusPill.backgroundTintList =
+            ColorStateList.valueOf(getColor(if (on) R.color.good_soft else R.color.accent_soft))
+        heroTitle.setText(if (on) R.string.hero_title_on else R.string.hero_title_off)
+        openSettings.visibility = if (on) View.GONE else View.VISIBLE
+        if (on) declined.visibility = View.GONE
+
         val limit = Prefs.limitMinutes(this)
-        usage.text = if (limit > 0) {
-            getString(R.string.usage_limit, (Prefs.usedToday(this) / 60_000).toInt(), limit)
+        val ringColor = if (on) accent else getColor(R.color.text_secondary)
+        if (limit > 0) {
+            val used = (Prefs.usedToday(this) / 60_000).toInt()
+            heroValue.text = used.toString()
+            heroCaption.text = getString(R.string.hero_caption_limit, limit)
+            ring.setProgress(used.toFloat() / limit, ringColor)
+            limitValue.text = limit.toString()
+            limitUnit.setText(R.string.limit_unit)
         } else {
-            getString(R.string.usage_blocked)
+            heroValue.text = "0"
+            heroCaption.setText(R.string.hero_caption_blocked)
+            ring.setProgress(1f, ringColor)
+            limitValue.text = "0"
+            limitUnit.setText(R.string.limit_unit_blocked)
         }
     }
 
@@ -116,5 +138,9 @@ class MainActivity : Activity() {
         ) ?: return false
         val me = ComponentName(this, BlockerService::class.java)
         return enabled.split(':').any { ComponentName.unflattenFromString(it) == me }
+    }
+
+    private companion object {
+        val LIMIT_STEPS = intArrayOf(0, 5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240)
     }
 }

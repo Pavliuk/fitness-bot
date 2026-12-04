@@ -1,4 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="icon_bg">#E53935</color>
+    <color name="bg">#F4F4F6</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_2">#EEEEF1</color>
+    <color name="text_primary">#111114</color>
+    <color name="text_secondary">#8A8A93</color>
+    <color name="track">#ECECF0</color>
+    <color name="divider">#EFEFF2</color>
+    <color name="accent">#F0443A</color>
+    <color name="accent_soft">#FDE7E5</color>
+    <color name="good">#1FA463</color>
+    <color name="good_soft">#E2F5EB</color>
+    <color name="app_ig">#D6336C</color>
+    <color name="app_ig_soft">#FBE4EC</color>
+    <color name="app_yt">#E53935</color>
+    <color name="app_yt_soft">#FDE6E5</color>
+    <color name="app_tt">#111114</color>
+    <color name="app_tt_soft">#E6E6EA</color>
 </resources>

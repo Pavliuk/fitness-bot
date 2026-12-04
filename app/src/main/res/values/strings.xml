@@ -4,15 +4,7 @@
     <string name="service_label">ScrollStop – short video limiter</string>
     <string name="service_description">Detects when Instagram Reels, YouTube Shorts or TikTok is open and leaves it when it is blocked or your daily limit is used up. Nothing is collected, stored or sent anywhere.</string>
 
-    <string name="status_on">✅ Limiter is on</string>
-    <string name="status_off">⚠️ Limiter is off. Tap the button below and turn on ScrollStop.</string>
     <string name="open_settings">Turn on the limiter</string>
-    <string name="switch_instagram">Limit Instagram Reels</string>
-    <string name="switch_youtube">Limit YouTube Shorts</string>
-    <string name="switch_tiktok">Limit TikTok</string>
-    <string name="limit_label">Daily limit, minutes (0 = always blocked)</string>
-    <string name="usage_limit">Used today: %1$d of %2$d min</string>
-    <string name="usage_blocked">Mode: always blocked</string>
     <string name="restricted_hint">Android 13+: if ScrollStop is greyed out (“Restricted setting”), open Settings → Apps → ScrollStop → ⋮ → “Allow restricted settings”, then turn it on again.</string>
     <string name="privacy_button">Privacy policy</string>
 
@@ -30,4 +22,23 @@
     <string name="toast_reels">Reels blocked</string>
     <string name="toast_shorts">Shorts blocked</string>
     <string name="toast_tiktok">TikTok blocked</string>
+
+    <string name="status_pill_on">● Active</string>
+    <string name="status_pill_off">● Off</string>
+    <string name="hero_title_on">You’re in control</string>
+    <string name="hero_title_off">Limiter is off</string>
+    <string name="hero_caption_limit">of %1$d min today</string>
+    <string name="hero_caption_blocked">minutes a day</string>
+    <string name="section_apps">Apps</string>
+    <string name="section_limit">Daily limit</string>
+    <string name="app_instagram">Instagram</string>
+    <string name="sub_instagram">Reels</string>
+    <string name="app_youtube">YouTube</string>
+    <string name="sub_youtube">Shorts</string>
+    <string name="app_tiktok">TikTok</string>
+    <string name="sub_tiktok">Whole app</string>
+    <string name="limit_unit">minutes a day</string>
+    <string name="limit_unit_blocked">always blocked</string>
+    <string name="limit_less">Less</string>
+    <string name="limit_more">More</string>
 </resources>

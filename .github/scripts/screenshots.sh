@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# Runs inside the Android emulator job: installs the debug APK and captures the main screens.
+set -euo pipefail
+PKG=com.scrollstop.app
+OUT=docs/screenshots
+mkdir -p "$OUT"
+
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb shell cmd locale set-app-locales $PKG --locales uk || true
+adb shell settings put system screen_off_timeout 1800000
+
+launch() { adb shell am force-stop $PKG; adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 3; }
+shot()   { adb exec-out screencap -p > "$OUT/$1.png"; echo "saved $1"; }
+tap_id() {
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null
+  adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null
+  python3 - "$1" <<'PY'
+import re, sys, subprocess
+xml = open('/tmp/ui.xml').read()
+m = re.search(r'resource-id="com\.scrollstop\.app:id/%s"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"' % sys.argv[1], xml)
+x1, y1, x2, y2 = map(int, m.groups())
+subprocess.check_call(["adb", "shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2)])
+PY
+  sleep 2
+}
+
+# 1. First launch: limiter off, light theme
+adb shell cmd uimode night no
+launch; shot 1-off-light
+
+# 2. Consent dialog
+tap_id openSettings; shot 2-consent
+adb shell input keyevent KEYCODE_BACK || true
+
+# 3. Limiter on, 30 min limit, 12 min used
+TODAY=$(adb shell date +%F | tr -d '\r')
+cat > /tmp/prefs.xml <<XML
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="limit_minutes" value="30" />
+    <string name="usage_day">$TODAY</string>
+    <long name="usage_ms" value="720000" />
+    <boolean name="accessibility_consent" value="true" />
+    <boolean name="block_instagram" value="true" />
+    <boolean name="block_youtube" value="true" />
+    <boolean name="block_tiktok" value="false" />
+</map>
+XML
+adb shell am force-stop $PKG
+adb push /tmp/prefs.xml /data/local/tmp/prefs.xml >/dev/null
+adb shell "run-as $PKG sh -c 'mkdir -p shared_prefs && cp /data/local/tmp/prefs.xml shared_prefs/scrollstop.xml'"
+adb shell settings put secure enabled_accessibility_services $PKG/$PKG.BlockerService
+adb shell settings put secure accessibility_enabled 1
+launch; shot 3-on-light
+
+# 4. Same in dark theme
+adb shell cmd uimode night yes
+launch; shot 4-on-dark
+adb shell cmd uimode night no
