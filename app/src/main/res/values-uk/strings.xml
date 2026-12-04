@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="service_label">ScrollStop – обмеження коротких відео</string>
-    <string name="service_description">Визначає, коли відкрито Instagram Reels, YouTube Shorts або TikTok, і виходить звідти, якщо вони заблоковані або денний ліміт вичерпано. Нічого не збирає, не зберігає і нікуди не надсилає.</string>
+    <string name="service_description">Визначає, коли відкрито Instagram Reels, YouTube Shorts або TikTok, може спершу показати коротку паузу на вдих і виходить звідти, якщо вони заблоковані або денний ліміт вичерпано. Нічого не збирає, не зберігає і нікуди не надсилає.</string>
 
     <string name="open_settings">Увімкнути обмеження</string>
     <string name="restricted_hint">Android 13+: якщо ScrollStop сірий («Обмежене налаштування»), відкрийте Налаштування → Додатки → ScrollStop → ⋮ → «Дозволити обмежені налаштування» й увімкніть ще раз.</string>

@@ -79,3 +79,23 @@ adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 3
 tap_id openSettings; shot 5-consent-dark
 adb shell input keyevent KEYCODE_BACK || true
 adb shell cmd uimode night no
+
+# 9. English pass (for the US store listing)
+adb shell cmd locale set-app-locales $PKG --locales en-US || true
+adb shell settings put secure enabled_accessibility_services $PKG/$PKG.BlockerService
+adb shell settings put secure accessibility_enabled 1
+sleep 2
+adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 3
+adb shell input swipe 540 600 540 2000 300; sleep 1; shot en-1-on-light
+adb shell input swipe 540 1800 540 500 300; sleep 1; shot en-2-scrolled-light
+tap_id pauseTry; sleep 3; shot en-3-pause-light
+adb shell input keyevent KEYCODE_BACK; sleep 1
+adb shell cmd uimode night yes; sleep 2
+adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 3
+adb shell input swipe 540 600 540 2000 300; sleep 1; shot en-4-on-dark
+adb shell settings delete secure enabled_accessibility_services
+adb shell cmd uimode night no; sleep 2
+adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 3
+adb shell input swipe 540 600 540 2000 300; sleep 1
+tap_id openSettings; shot en-5-consent
+adb shell input keyevent KEYCODE_BACK || true

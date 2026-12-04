@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">ScrollStop</string>
     <string name="service_label">ScrollStop – short video limiter</string>
-    <string name="service_description">Detects when Instagram Reels, YouTube Shorts or TikTok is open and leaves it when it is blocked or your daily limit is used up. Nothing is collected, stored or sent anywhere.</string>
+    <string name="service_description">Detects when Instagram Reels, YouTube Shorts or TikTok is open, can show a short breathing pause first, and leaves it when it is blocked or your daily limit is used up. Nothing is collected, stored or sent anywhere.</string>
 
     <string name="open_settings">Turn on the limiter</string>
     <string name="restricted_hint">Android 13+: if ScrollStop is greyed out (“Restricted setting”), open Settings → Apps → ScrollStop → ⋮ → “Allow restricted settings”, then turn it on again.</string>
