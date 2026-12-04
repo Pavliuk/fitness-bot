@@ -18,4 +18,5 @@
     <color name="app_yt_soft">#FDE6E5</color>
     <color name="app_tt">#111114</color>
     <color name="app_tt_soft">#E6E6EA</color>
+    <color name="switch_off">#D9D9DE</color>
 </resources>

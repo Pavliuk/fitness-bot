@@ -53,7 +53,16 @@ adb shell settings put secure enabled_accessibility_services $PKG/$PKG.BlockerSe
 adb shell settings put secure accessibility_enabled 1
 launch; shot 3-on-light
 
-# 4. Same in dark theme
+# 4. Same in dark theme (no force-stop: that would also stop the accessibility service)
 adb shell cmd uimode night yes
-launch; shot 4-on-dark
+sleep 2
+adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 3; shot 4-on-dark
+
+# 5. Consent dialog, dark
+adb shell settings put secure enabled_accessibility_services ""
+adb shell am start -W -n $PKG/.MainActivity >/dev/null
+adb shell input keyevent KEYCODE_BACK; sleep 1
+adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 3
+tap_id openSettings; shot 5-consent-dark
+adb shell input keyevent KEYCODE_BACK || true
 adb shell cmd uimode night no
