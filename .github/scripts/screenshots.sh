@@ -59,7 +59,7 @@ sleep 2
 adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 3; shot 4-on-dark
 
 # 5. Consent dialog, dark
-adb shell settings put secure enabled_accessibility_services ""
+adb shell settings delete secure enabled_accessibility_services
 adb shell am start -W -n $PKG/.MainActivity >/dev/null
 adb shell input keyevent KEYCODE_BACK; sleep 1
 adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 3
