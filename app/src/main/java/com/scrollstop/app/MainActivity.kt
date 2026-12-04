@@ -2,7 +2,6 @@ package com.scrollstop.app
 
 import android.app.Activity
 import android.app.AlertDialog
-import android.app.Dialog
 import android.content.ComponentName
 import android.content.Intent
 import android.content.res.ColorStateList
@@ -68,14 +67,7 @@ class MainActivity : Activity() {
 
     /** Shows the same breathing pause the service shows over Reels/Shorts/TikTok. */
     private fun previewPause() {
-        val dialog = Dialog(this, R.style.AppTheme)
-        val view = PauseScreen.create(
-            this, getString(R.string.target_reels),
-            onClose = { dialog.dismiss() },
-            onContinue = { dialog.dismiss() },
-        )
-        dialog.setContentView(view)
-        dialog.show()
+        startActivity(Intent(this, PausePreviewActivity::class.java))
     }
 
     /**

@@ -51,6 +51,9 @@ adb push /tmp/prefs.xml /data/local/tmp/prefs.xml >/dev/null
 adb shell "run-as $PKG sh -c 'mkdir -p shared_prefs && cp /data/local/tmp/prefs.xml shared_prefs/scrollstop.xml'"
 adb shell settings put secure enabled_accessibility_services $PKG/$PKG.BlockerService
 adb shell settings put secure accessibility_enabled 1
+sleep 4
+echo "a11y 4s after enable: $(adb shell settings get secure enabled_accessibility_services)"
+adb shell dumpsys accessibility | grep -iE "Bound services|Enabled services|scrollstop" | head -10 || true
 launch; shot 3-on-light
 
 # 3b. Scroll down, then the breathing pause preview
@@ -65,7 +68,7 @@ sleep 2
 adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 3; shot 4-on-dark
 echo "a11y after dark: $(adb shell settings get secure enabled_accessibility_services)"
 echo "--- logcat ---"
-adb logcat -d | grep -iE "scrollstop|AndroidRuntime|FATAL|AccessibilityManagerService" | tail -40 || true
+adb logcat -d | grep -iE "AndroidRuntime|FATAL|Accessibility|BlockerService|a11y" | grep -viE "ImeTracker|InputMethod" | tail -60 || true
 echo "--- end logcat ---"
 
 # 4b. Pause in dark
