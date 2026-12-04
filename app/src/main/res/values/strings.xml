@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ScrollStop</string>
-    <string name="service_label">ScrollStop – Reels &amp; Shorts limiter</string>
-    <string name="service_description">Detects when Instagram Reels or YouTube Shorts is open and goes back when it is blocked or your daily limit is used up. Nothing is collected, stored or sent anywhere.</string>
+    <string name="service_label">ScrollStop – short video limiter</string>
+    <string name="service_description">Detects when Instagram Reels, YouTube Shorts or TikTok is open and leaves it when it is blocked or your daily limit is used up. Nothing is collected, stored or sent anywhere.</string>
 
     <string name="status_on">✅ Limiter is on</string>
     <string name="status_off">⚠️ Limiter is off. Tap the button below and turn on ScrollStop.</string>
     <string name="open_settings">Turn on the limiter</string>
     <string name="switch_instagram">Limit Instagram Reels</string>
     <string name="switch_youtube">Limit YouTube Shorts</string>
+    <string name="switch_tiktok">Limit TikTok</string>
     <string name="limit_label">Daily limit, minutes (0 = always blocked)</string>
     <string name="usage_limit">Used today: %1$d of %2$d min</string>
     <string name="usage_blocked">Mode: always blocked</string>
@@ -16,16 +17,17 @@
     <string name="privacy_button">Privacy policy</string>
 
     <string name="disclosure_title">ScrollStop uses the Accessibility Service API</string>
-    <string name="disclosure_text">To limit Reels and Shorts, ScrollStop needs permission to use the Accessibility Service.\n\n<b>What it accesses:</b> only while Instagram or YouTube is open, it reads the identifiers of on-screen elements to tell whether the Reels or Shorts player is showing. It does not read your messages, posts, comments, passwords or anything you type, and it does nothing in other apps.\n\n<b>How it is used:</b> when Reels or Shorts is blocked or your daily limit is used up, ScrollStop presses Back for you. It counts the time you spend in Reels and Shorts to apply your limit.\n\n<b>What is stored or shared:</b> only your settings and today’s minutes, on this device. Nothing is collected, sent over the internet or shared with anyone. ScrollStop has no internet permission.\n\nYou can turn this off at any time in Settings → Accessibility.</string>
+    <string name="disclosure_text">To limit Reels, Shorts and TikTok, ScrollStop needs permission to use the Accessibility Service.\n\n<b>What it accesses:</b> only while Instagram, YouTube or TikTok is open, it reads the identifiers of on-screen elements to tell whether the Reels or Shorts player is showing, and checks whether TikTok is on screen. It does not read your messages, posts, comments, passwords or anything you type, and it does nothing in other apps.\n\n<b>How it is used:</b> when Reels, Shorts or TikTok is blocked or your daily limit is used up, ScrollStop presses Back (or Home for TikTok) for you. It counts the time you spend there to apply your limit.\n\n<b>What is stored or shared:</b> only your settings and today’s minutes, on this device. Nothing is collected, sent over the internet or shared with anyone. ScrollStop has no internet permission.\n\nYou can turn this off at any time in Settings → Accessibility.</string>
     <string name="disclosure_agree">Agree and continue</string>
     <string name="disclosure_decline">No, thanks</string>
-    <string name="disclosure_declined">Without this permission ScrollStop can’t limit Reels and Shorts. You can turn it on any time with the button above.</string>
+    <string name="disclosure_declined">Without this permission ScrollStop can’t limit short videos. You can turn it on any time with the button above.</string>
 
     <string name="privacy_title">Privacy policy</string>
-    <string name="privacy_text">ScrollStop does not collect, store on a server, sell or share any personal or sensitive data.\n\nThe app uses the Android Accessibility Service API only to detect whether the Instagram Reels or YouTube Shorts player is on screen, and to press Back when it is blocked or your daily limit is used up. It only looks at Instagram and YouTube, and only at the identifiers of on-screen elements, not at text you read or type.\n\nThe only data the app keeps is your settings and the number of minutes used today, stored locally on your device. The app has no internet permission, so no data can leave your device.\n\nYou can stop the service at any time in Settings → Accessibility, or uninstall the app to delete all its data.</string>
+    <string name="privacy_text">ScrollStop does not collect, store on a server, sell or share any personal or sensitive data.\n\nThe app uses the Android Accessibility Service API only to detect whether the Instagram Reels or YouTube Shorts player, or TikTok, is on screen, and to leave it when it is blocked or your daily limit is used up. It only looks at Instagram, YouTube and TikTok, and only at the identifiers of on-screen elements, not at text you read or type.\n\nThe only data the app keeps is your settings and the number of minutes used today, stored locally on your device. The app has no internet permission, so no data can leave your device.\n\nYou can stop the service at any time in Settings → Accessibility, or uninstall the app to delete all its data.</string>
     <string name="ok">OK</string>
 
     <string name="toast_limit">Daily limit reached</string>
     <string name="toast_reels">Reels blocked</string>
     <string name="toast_shorts">Shorts blocked</string>
+    <string name="toast_tiktok">TikTok blocked</string>
 </resources>

@@ -41,6 +41,11 @@ class MainActivity : Activity() {
             setOnCheckedChangeListener { _, v -> Prefs.setYoutube(this@MainActivity, v) }
         }
 
+        findViewById<Switch>(R.id.switchTiktok).apply {
+            isChecked = Prefs.tiktok(this@MainActivity)
+            setOnCheckedChangeListener { _, v -> Prefs.setTiktok(this@MainActivity, v) }
+        }
+
         findViewById<EditText>(R.id.limitInput).apply {
             setText(Prefs.limitMinutes(this@MainActivity).toString())
             addTextChangedListener(object : TextWatcher {

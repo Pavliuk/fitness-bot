@@ -9,9 +9,10 @@ import android.widget.Toast
 import kotlin.math.min
 
 /**
- * Watches Instagram and YouTube only (packageNames in accessibility_config.xml), so it does
- * nothing while other apps are open. When a Reels / Shorts screen is visible and the user is
- * over the daily limit (or the limit is 0), presses Back.
+ * Watches Instagram, YouTube and TikTok only (packageNames in accessibility_config.xml), so it
+ * does nothing while other apps are open. When a Reels / Shorts screen (or TikTok) is visible
+ * and the user is over the daily limit (or the limit is 0), leaves it: Back for Reels/Shorts,
+ * Home for TikTok (Back there only scrolls the feed).
  *
  * Kept light on purpose:
  * - settings live in fields, reloaded only when they change;
@@ -19,7 +20,9 @@ import kotlin.math.min
  * - usage is counted in memory and written to disk at most every SAVE_INTERVAL_MS;
  * - accessibility nodes are recycled right after use (matters on Android 8–12).
  *
- * Detection uses view ids of the apps' own screens. They are not public API, so a new
+ * TikTok is all short video and its view ids are obfuscated, so the whole app counts.
+ *
+ * Instagram/YouTube detection uses view ids of the apps' own screens. They are not public API, so a new
  * Instagram or YouTube version can rename them: then add the new id to the lists below.
  */
 class BlockerService : AccessibilityService() {
@@ -27,6 +30,7 @@ class BlockerService : AccessibilityService() {
     private lateinit var prefs: SharedPreferences
     private var blockInstagram = true
     private var blockYoutube = true
+    private var blockTiktok = true
     private var limitMs = 0L
 
     private var day = ""
@@ -40,7 +44,8 @@ class BlockerService : AccessibilityService() {
 
     // Strong reference: SharedPreferences keeps listeners only weakly.
     private val prefsListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-        if (key == Prefs.KEY_INSTAGRAM || key == Prefs.KEY_YOUTUBE || key == Prefs.KEY_LIMIT) {
+        if (key == Prefs.KEY_INSTAGRAM || key == Prefs.KEY_YOUTUBE || key == Prefs.KEY_TIKTOK ||
+            key == Prefs.KEY_LIMIT) {
             loadSettings()
         }
     }
@@ -56,6 +61,7 @@ class BlockerService : AccessibilityService() {
     private fun loadSettings() {
         blockInstagram = Prefs.instagram(this)
         blockYoutube = Prefs.youtube(this)
+        blockTiktok = Prefs.tiktok(this)
         limitMs = Prefs.limitMinutes(this) * 60_000L
     }
 
@@ -65,12 +71,14 @@ class BlockerService : AccessibilityService() {
         if (now - lastCheck < CHECK_INTERVAL_MS) return
         lastCheck = now
 
-        val ids = when {
-            blockInstagram && pkg == INSTAGRAM -> INSTAGRAM_REELS_IDS
-            blockYoutube && pkg == YOUTUBE -> YOUTUBE_SHORTS_IDS
-            else -> null
+        val isTiktok = pkg in TIKTOK
+        val onShortVideo = when {
+            blockInstagram && pkg == INSTAGRAM -> isOnShortVideo(pkg, INSTAGRAM_REELS_IDS)
+            blockYoutube && pkg == YOUTUBE -> isOnShortVideo(pkg, YOUTUBE_SHORTS_IDS)
+            blockTiktok && isTiktok -> isInForeground(pkg)
+            else -> false
         }
-        if (ids == null || !isOnShortVideo(pkg, ids)) {
+        if (!onShortVideo) {
             leftShortVideo()
             return
         }
@@ -84,10 +92,11 @@ class BlockerService : AccessibilityService() {
         if (now - lastBlock < BLOCK_COOLDOWN_MS) return
         lastBlock = now
         leftShortVideo()
-        performGlobalAction(GLOBAL_ACTION_BACK)
+        performGlobalAction(if (isTiktok) GLOBAL_ACTION_HOME else GLOBAL_ACTION_BACK)
         val msg = when {
             limitMs > 0 -> R.string.toast_limit
             pkg == INSTAGRAM -> R.string.toast_reels
+            isTiktok -> R.string.toast_tiktok
             else -> R.string.toast_shorts
         }
         Toast.makeText(applicationContext, msg, Toast.LENGTH_SHORT).show()
@@ -107,6 +116,16 @@ class BlockerService : AccessibilityService() {
                 if (found) return true
             }
             return false
+        } finally {
+            root.recycle()
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun isInForeground(pkg: String): Boolean {
+        val root = rootInActiveWindow ?: return false
+        try {
+            return root.packageName?.toString() == pkg
         } finally {
             root.recycle()
         }
@@ -144,6 +163,8 @@ class BlockerService : AccessibilityService() {
     private companion object {
         const val INSTAGRAM = "com.instagram.android"
         const val YOUTUBE = "com.google.android.youtube"
+        // Global TikTok and the build used in some Asian markets.
+        val TIKTOK = setOf("com.zhiliaoapp.musically", "com.ss.android.ugc.trill")
 
         val INSTAGRAM_REELS_IDS = arrayOf(
             "clips_viewer_view_pager",
