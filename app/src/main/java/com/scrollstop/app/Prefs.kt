@@ -5,13 +5,13 @@ import android.content.SharedPreferences
 import java.time.LocalDate
 
 object Prefs {
-    private const val KEY_INSTAGRAM = "block_instagram"
-    private const val KEY_YOUTUBE = "block_youtube"
-    private const val KEY_LIMIT = "limit_minutes"
+    const val KEY_INSTAGRAM = "block_instagram"
+    const val KEY_YOUTUBE = "block_youtube"
+    const val KEY_LIMIT = "limit_minutes"
     private const val KEY_DAY = "usage_day"
     private const val KEY_USED = "usage_ms"
 
-    private fun sp(c: Context): SharedPreferences =
+    fun sp(c: Context): SharedPreferences =
         c.getSharedPreferences("scrollstop", Context.MODE_PRIVATE)
 
     fun instagram(c: Context) = sp(c).getBoolean(KEY_INSTAGRAM, true)
@@ -24,7 +24,7 @@ object Prefs {
     fun limitMinutes(c: Context) = sp(c).getInt(KEY_LIMIT, 0)
     fun setLimitMinutes(c: Context, v: Int) = sp(c).edit().putInt(KEY_LIMIT, v).apply()
 
-    private fun today() = LocalDate.now().toString()
+    fun today(): String = LocalDate.now().toString()
 
     /** Time spent in Reels/Shorts today, in milliseconds. Resets at midnight. */
     fun usedToday(c: Context): Long {
@@ -32,10 +32,7 @@ object Prefs {
         return if (p.getString(KEY_DAY, null) == today()) p.getLong(KEY_USED, 0) else 0
     }
 
-    fun addUsed(c: Context, ms: Long) {
-        sp(c).edit()
-            .putString(KEY_DAY, today())
-            .putLong(KEY_USED, usedToday(c) + ms)
-            .apply()
+    fun saveUsed(c: Context, day: String, ms: Long) {
+        sp(c).edit().putString(KEY_DAY, day).putLong(KEY_USED, ms).apply()
     }
 }
