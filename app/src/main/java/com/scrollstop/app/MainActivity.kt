@@ -2,9 +2,12 @@ package com.scrollstop.app
 
 import android.app.Activity
 import android.app.AlertDialog
+import android.app.Dialog
 import android.content.ComponentName
 import android.content.Intent
 import android.content.res.ColorStateList
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.view.View
@@ -43,6 +46,9 @@ class MainActivity : Activity() {
         bindSwitch(R.id.switchInstagram, Prefs.instagram(this)) { Prefs.setInstagram(this, it) }
         bindSwitch(R.id.switchYoutube, Prefs.youtube(this)) { Prefs.setYoutube(this, it) }
         bindSwitch(R.id.switchTiktok, Prefs.tiktok(this)) { Prefs.setTiktok(this, it) }
+        bindSwitch(R.id.switchPause, Prefs.pause(this)) { Prefs.setPause(this, it) }
+        findViewById<View>(R.id.pauseTry).setOnClickListener { previewPause() }
+        setupOemHint()
 
         findViewById<View>(R.id.limitMinus).setOnClickListener { stepLimit(-1) }
         findViewById<View>(R.id.limitPlus).setOnClickListener { stepLimit(+1) }
@@ -57,6 +63,35 @@ class MainActivity : Activity() {
         findViewById<Switch>(id).apply {
             isChecked = checked
             setOnCheckedChangeListener { _, v -> save(v) }
+        }
+    }
+
+    /** Shows the same breathing pause the service shows over Reels/Shorts/TikTok. */
+    private fun previewPause() {
+        val dialog = Dialog(this, R.style.AppTheme)
+        val view = PauseScreen.create(
+            this, getString(R.string.target_reels),
+            onClose = { dialog.dismiss() },
+            onContinue = { dialog.dismiss() },
+        )
+        dialog.setContentView(view)
+        dialog.show()
+    }
+
+    /**
+     * Some brands stop background services to save battery, which would silently turn the
+     * limiter off. On those phones, explain how to exempt ScrollStop.
+     */
+    private fun setupOemHint() {
+        val brand = Build.MANUFACTURER.lowercase()
+        if (AGGRESSIVE_BRANDS.none { brand.contains(it) }) return
+        findViewById<View>(R.id.oemCard).visibility = View.VISIBLE
+        findViewById<TextView>(R.id.oemText).text =
+            getString(R.string.oem_text, Build.MANUFACTURER.replaceFirstChar { it.uppercase() })
+        findViewById<View>(R.id.oemButton).setOnClickListener {
+            startActivity(
+                Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))
+            )
         }
     }
 
@@ -142,5 +177,9 @@ class MainActivity : Activity() {
 
     private companion object {
         val LIMIT_STEPS = intArrayOf(0, 5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240)
+        val AGGRESSIVE_BRANDS = listOf(
+            "xiaomi", "redmi", "poco", "huawei", "honor", "oppo", "realme", "oneplus",
+            "vivo", "iqoo", "meizu", "asus", "tecno", "infinix", "itel", "samsung", "nothing",
+        )
     }
 }

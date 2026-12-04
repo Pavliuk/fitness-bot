@@ -127,6 +127,44 @@
             android:textSize="13sp"
             android:visibility="gone" />
 
+        <!-- Battery hint for brands that stop background services -->
+        <LinearLayout
+            android:id="@+id/oemCard"
+            style="@style/Card"
+            android:layout_marginTop="16dp"
+            android:padding="20dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/oem_title"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/oemText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/oemButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_link"
+                android:fontFamily="sans-serif-medium"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:text="@string/oem_button"
+                android:textColor="@color/accent"
+                android:textSize="15sp" />
+        </LinearLayout>
+
         <!-- Apps -->
         <TextView
             style="@style/SectionLabel"
@@ -199,6 +237,50 @@
                 </LinearLayout>
                 <Switch android:id="@+id/switchTiktok" style="@style/AppSwitch" />
             </LinearLayout>
+        </LinearLayout>
+
+        <!-- Pause -->
+        <TextView
+            style="@style/SectionLabel"
+            android:text="@string/section_pause" />
+
+        <LinearLayout style="@style/Card">
+
+            <LinearLayout style="@style/AppRow">
+                <TextView
+                    style="@style/AppIcon"
+                    android:backgroundTint="@color/accent_soft"
+                    android:text="◎"
+                    android:textColor="@color/accent" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView style="@style/AppName" android:text="@string/pause_title" />
+                    <TextView style="@style/AppSub" android:text="@string/pause_sub" />
+                </LinearLayout>
+                <Switch android:id="@+id/switchPause" style="@style/AppSwitch" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="72dp"
+                android:background="@color/divider" />
+
+            <TextView
+                android:id="@+id/pauseTry"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_link"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center_vertical"
+                android:paddingStart="72dp"
+                android:text="@string/pause_try"
+                android:textColor="@color/accent"
+                android:textSize="15sp" />
         </LinearLayout>
 
         <!-- Daily limit -->

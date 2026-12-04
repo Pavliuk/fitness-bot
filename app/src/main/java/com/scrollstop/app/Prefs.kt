@@ -8,6 +8,7 @@ object Prefs {
     const val KEY_INSTAGRAM = "block_instagram"
     const val KEY_YOUTUBE = "block_youtube"
     const val KEY_TIKTOK = "block_tiktok"
+    const val KEY_PAUSE = "pause_before"
     const val KEY_LIMIT = "limit_minutes"
     private const val KEY_CONSENT = "accessibility_consent"
     private const val KEY_DAY = "usage_day"
@@ -24,6 +25,10 @@ object Prefs {
 
     fun tiktok(c: Context) = sp(c).getBoolean(KEY_TIKTOK, true)
     fun setTiktok(c: Context, v: Boolean) = sp(c).edit().putBoolean(KEY_TIKTOK, v).apply()
+
+    /** Show the breathing pause before Reels/Shorts/TikTok. */
+    fun pause(c: Context) = sp(c).getBoolean(KEY_PAUSE, true)
+    fun setPause(c: Context, v: Boolean) = sp(c).edit().putBoolean(KEY_PAUSE, v).apply()
 
     /** 0 means fully blocked. */
     fun limitMinutes(c: Context) = sp(c).getInt(KEY_LIMIT, 0)

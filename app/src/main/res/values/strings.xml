@@ -9,13 +9,13 @@
     <string name="privacy_button">Privacy policy</string>
 
     <string name="disclosure_title">ScrollStop uses the Accessibility Service API</string>
-    <string name="disclosure_text">To limit Reels, Shorts and TikTok, ScrollStop needs permission to use the Accessibility Service.\n\n<b>What it accesses:</b> only while Instagram, YouTube or TikTok is open, it reads the identifiers of on-screen elements to tell whether the Reels or Shorts player is showing, and checks whether TikTok is on screen. It does not read your messages, posts, comments, passwords or anything you type, and it does nothing in other apps.\n\n<b>How it is used:</b> when Reels, Shorts or TikTok is blocked or your daily limit is used up, ScrollStop presses Back (or Home for TikTok) for you. It counts the time you spend there to apply your limit.\n\n<b>What is stored or shared:</b> only your settings and today’s minutes, on this device. Nothing is collected, sent over the internet or shared with anyone. ScrollStop has no internet permission.\n\nYou can turn this off at any time in Settings → Accessibility.</string>
+    <string name="disclosure_text">To limit Reels, Shorts and TikTok, ScrollStop needs permission to use the Accessibility Service.\n\n<b>What it accesses:</b> only while Instagram, YouTube or TikTok is open, it reads the identifiers of on-screen elements to tell whether the Reels or Shorts player is showing, and checks whether TikTok is on screen. It does not read your messages, posts, comments, passwords or anything you type, and it does nothing in other apps.\n\n<b>How it is used:</b> if you turned on the pause, it shows a short breathing screen and pauses the video’s sound before Reels, Shorts or TikTok. When they are blocked or your daily limit is used up, ScrollStop presses Back (or Home for TikTok) for you. It counts the time you spend there to apply your limit.\n\n<b>What is stored or shared:</b> only your settings and today’s minutes, on this device. Nothing is collected, sent over the internet or shared with anyone. ScrollStop has no internet permission.\n\nYou can turn this off at any time in Settings → Accessibility.</string>
     <string name="disclosure_agree">Agree and continue</string>
     <string name="disclosure_decline">No, thanks</string>
     <string name="disclosure_declined">Without this permission ScrollStop can’t limit short videos. You can turn it on any time with the button above.</string>
 
     <string name="privacy_title">Privacy policy</string>
-    <string name="privacy_text">ScrollStop does not collect, store on a server, sell or share any personal or sensitive data.\n\nThe app uses the Android Accessibility Service API only to detect whether the Instagram Reels or YouTube Shorts player, or TikTok, is on screen, and to leave it when it is blocked or your daily limit is used up. It only looks at Instagram, YouTube and TikTok, and only at the identifiers of on-screen elements, not at text you read or type.\n\nThe only data the app keeps is your settings and the number of minutes used today, stored locally on your device. The app has no internet permission, so no data can leave your device.\n\nYou can stop the service at any time in Settings → Accessibility, or uninstall the app to delete all its data.</string>
+    <string name="privacy_text">ScrollStop does not collect, store on a server, sell or share any personal or sensitive data.\n\nThe app uses the Android Accessibility Service API only to detect whether the Instagram Reels or YouTube Shorts player, or TikTok, is on screen, to show an optional breathing pause before it, and to leave it when it is blocked or your daily limit is used up. It only looks at Instagram, YouTube and TikTok, and only at the identifiers of on-screen elements, not at text you read or type.\n\nThe only data the app keeps is your settings and the number of minutes used today, stored locally on your device. The app has no internet permission, so no data can leave your device.\n\nYou can stop the service at any time in Settings → Accessibility, or uninstall the app to delete all its data.</string>
     <string name="ok">OK</string>
 
     <string name="toast_limit">Daily limit reached</string>
@@ -41,4 +41,22 @@
     <string name="limit_unit_blocked">always blocked</string>
     <string name="limit_less">Less</string>
     <string name="limit_more">More</string>
+
+    <string name="section_pause">Pause</string>
+    <string name="pause_title">Pause before watching</string>
+    <string name="pause_sub">5 seconds to change your mind</string>
+    <string name="pause_try">Try it</string>
+    <string name="pause_heading">Take a breath</string>
+    <string name="pause_subtitle">You’re opening %1$s.\nDo you really want to scroll?</string>
+    <string name="breath_in">Breathe in</string>
+    <string name="breath_out">Breathe out</string>
+    <string name="pause_close">Close</string>
+    <string name="pause_continue">Continue</string>
+    <string name="pause_continue_wait">Continue (%1$d)</string>
+    <string name="target_reels">Reels</string>
+    <string name="target_shorts">Shorts</string>
+    <string name="target_tiktok">TikTok</string>
+    <string name="oem_title">Keep ScrollStop running</string>
+    <string name="oem_text">On %1$s phones the system may stop ScrollStop to save battery. Open app settings → Battery and choose “Unrestricted” (or turn off battery optimization).</string>
+    <string name="oem_button">Open app settings</string>
 </resources>
