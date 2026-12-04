@@ -10,6 +10,11 @@ adb shell cmd locale set-app-locales $PKG --locales uk || true
 adb shell settings put system screen_off_timeout 1800000
 
 launch() { adb shell am force-stop $PKG; adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 3; }
+enable_service() {
+  adb shell settings put secure enabled_accessibility_services $PKG/$PKG.BlockerService
+  adb shell settings put secure accessibility_enabled 1
+  sleep 2
+}
 shot()   { adb exec-out screencap -p > "$OUT/$1.png"; echo "saved $1"; }
 tap_id() {
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null
@@ -63,6 +68,7 @@ adb shell input keyevent KEYCODE_BACK; sleep 1
 # 4. Same in dark theme (no force-stop: that would also stop the accessibility service)
 adb shell cmd uimode night yes
 sleep 2
+enable_service
 adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 3
 adb shell input swipe 540 600 540 2000 300; sleep 1; shot 4-on-dark
 
@@ -91,6 +97,7 @@ adb shell input swipe 540 1800 540 500 300; sleep 1; shot en-2-scrolled-light
 tap_id pauseTry; sleep 3; shot en-3-pause-light
 adb shell input keyevent KEYCODE_BACK; sleep 1
 adb shell cmd uimode night yes; sleep 2
+enable_service
 adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 3
 adb shell input swipe 540 600 540 2000 300; sleep 1; shot en-4-on-dark
 adb shell settings delete secure enabled_accessibility_services

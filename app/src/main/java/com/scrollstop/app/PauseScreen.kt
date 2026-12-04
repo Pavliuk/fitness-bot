@@ -38,6 +38,7 @@ object PauseScreen {
 
         // Back = close.
         root.isFocusableInTouchMode = true
+        root.defaultFocusHighlightEnabled = false // no grey focus tint over the whole screen
         root.setOnKeyListener { _, code, ev ->
             if (code == KeyEvent.KEYCODE_BACK) {
                 if (ev.action == KeyEvent.ACTION_UP) onClose()
