@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_label">ScrollStop – обмеження Reels і Shorts</string>
+    <string name="service_description">Визначає, коли відкрито Instagram Reels або YouTube Shorts, і повертає назад, якщо вони заблоковані або денний ліміт вичерпано. Нічого не збирає, не зберігає і нікуди не надсилає.</string>
+
+    <string name="status_on">✅ Обмеження увімкнене</string>
+    <string name="status_off">⚠️ Обмеження вимкнене. Натисніть кнопку нижче й увімкніть ScrollStop.</string>
+    <string name="open_settings">Увімкнути обмеження</string>
+    <string name="switch_instagram">Обмежувати Instagram Reels</string>
+    <string name="switch_youtube">Обмежувати YouTube Shorts</string>
+    <string name="limit_label">Денний ліміт, хвилин (0 — завжди заблоковано)</string>
+    <string name="usage_limit">Сьогодні використано: %1$d з %2$d хв</string>
+    <string name="usage_blocked">Режим: завжди заблоковано</string>
+    <string name="restricted_hint">Android 13+: якщо ScrollStop сірий («Обмежене налаштування»), відкрийте Налаштування → Додатки → ScrollStop → ⋮ → «Дозволити обмежені налаштування» й увімкніть ще раз.</string>
+    <string name="privacy_button">Політика конфіденційності</string>
+
+    <string name="disclosure_title">ScrollStop використовує Accessibility Service API</string>
+    <string name="disclosure_text">Щоб обмежувати Reels і Shorts, ScrollStop потрібен дозвіл на службу спеціальних можливостей.\n\n<b>До чого має доступ:</b> лише коли відкрито Instagram або YouTube, він читає ідентифікатори елементів екрана, щоб зрозуміти, чи показується плеєр Reels або Shorts. Він не читає ваші повідомлення, дописи, коментарі, паролі чи те, що ви вводите, і нічого не робить в інших додатках.\n\n<b>Як використовується:</b> коли Reels або Shorts заблоковані чи денний ліміт вичерпано, ScrollStop натискає «Назад» за вас. Він рахує час у Reels і Shorts, щоб застосувати ваш ліміт.\n\n<b>Що зберігається або передається:</b> лише ваші налаштування та хвилини за сьогодні, на цьому пристрої. Нічого не збирається, не надсилається в інтернет і нікому не передається. ScrollStop не має дозволу на доступ до інтернету.\n\nВимкнути це можна будь-коли: Налаштування → Спеціальні можливості.</string>
+    <string name="disclosure_agree">Погоджуюсь, продовжити</string>
+    <string name="disclosure_decline">Ні, дякую</string>
+    <string name="disclosure_declined">Без цього дозволу ScrollStop не може обмежувати Reels і Shorts. Увімкнути можна будь-коли кнопкою вище.</string>
+
+    <string name="privacy_title">Політика конфіденційності</string>
+    <string name="privacy_text">ScrollStop не збирає, не зберігає на серверах, не продає і не передає жодних персональних чи чутливих даних.\n\nДодаток використовує Android Accessibility Service API лише для того, щоб визначити, чи відкрито плеєр Instagram Reels або YouTube Shorts, і натиснути «Назад», коли вони заблоковані або денний ліміт вичерпано. Він працює тільки в Instagram і YouTube і бачить лише ідентифікатори елементів екрана, а не текст, який ви читаєте чи вводите.\n\nЄдині дані, які зберігає додаток, це ваші налаштування та кількість хвилин за сьогодні, локально на пристрої. Додаток не має дозволу на інтернет, тому дані не можуть залишити пристрій.\n\nЗупинити службу можна будь-коли: Налаштування → Спеціальні можливості. Щоб видалити всі дані, видаліть додаток.</string>
+    <string name="ok">OK</string>
+
+    <string name="toast_limit">Ліміт на сьогодні вичерпано</string>
+    <string name="toast_reels">Reels заблоковано</string>
+    <string name="toast_shorts">Shorts заблоковано</string>
+</resources>

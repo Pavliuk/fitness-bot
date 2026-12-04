@@ -86,9 +86,9 @@ class BlockerService : AccessibilityService() {
         leftShortVideo()
         performGlobalAction(GLOBAL_ACTION_BACK)
         val msg = when {
-            limitMs > 0 -> "Ліміт на сьогодні вичерпано"
-            pkg == INSTAGRAM -> "Reels заблоковано"
-            else -> "Shorts заблоковано"
+            limitMs > 0 -> R.string.toast_limit
+            pkg == INSTAGRAM -> R.string.toast_reels
+            else -> R.string.toast_shorts
         }
         Toast.makeText(applicationContext, msg, Toast.LENGTH_SHORT).show()
     }

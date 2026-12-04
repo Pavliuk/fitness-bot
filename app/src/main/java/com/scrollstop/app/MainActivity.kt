@@ -1,6 +1,7 @@
 package com.scrollstop.app
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.ComponentName
 import android.content.Intent
 import android.graphics.Color
@@ -8,6 +9,7 @@ import android.os.Bundle
 import android.provider.Settings
 import android.text.Editable
 import android.text.TextWatcher
+import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.Switch
@@ -17,6 +19,7 @@ class MainActivity : Activity() {
 
     private lateinit var status: TextView
     private lateinit var usage: TextView
+    private lateinit var declined: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,10 +27,10 @@ class MainActivity : Activity() {
 
         status = findViewById(R.id.status)
         usage = findViewById(R.id.usage)
+        declined = findViewById(R.id.declined)
 
-        findViewById<Button>(R.id.openSettings).setOnClickListener {
-            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-        }
+        findViewById<Button>(R.id.openSettings).setOnClickListener { requestAccessibility() }
+        findViewById<Button>(R.id.privacy).setOnClickListener { showPrivacyPolicy() }
 
         findViewById<Switch>(R.id.switchInstagram).apply {
             isChecked = Prefs.instagram(this@MainActivity)
@@ -56,17 +59,50 @@ class MainActivity : Activity() {
         refresh()
     }
 
+    /**
+     * Google Play policy: before sending the user to the Accessibility settings, show an
+     * in-app prominent disclosure and get affirmative consent. Declining is respected and
+     * the disclosure is shown again the next time the user taps the button.
+     */
+    private fun requestAccessibility() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.disclosure_title)
+            .setMessage(getText(R.string.disclosure_text))
+            .setCancelable(false)
+            .setPositiveButton(R.string.disclosure_agree) { _, _ ->
+                Prefs.setConsent(this, true)
+                declined.visibility = View.GONE
+                startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+            }
+            .setNegativeButton(R.string.disclosure_decline) { _, _ ->
+                Prefs.setConsent(this, false)
+                declined.visibility = View.VISIBLE
+            }
+            .show()
+    }
+
+    private fun showPrivacyPolicy() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.privacy_title)
+            .setMessage(R.string.privacy_text)
+            .setPositiveButton(R.string.ok, null)
+            .show()
+    }
+
     private fun refresh() {
         if (isServiceEnabled()) {
-            status.text = "✅ Служба увімкнена"
+            status.setText(R.string.status_on)
             status.setBackgroundColor(Color.parseColor("#E8F5E9"))
         } else {
-            status.text = "⚠️ Служба вимкнена. Натисніть кнопку нижче, знайдіть ScrollStop і увімкніть."
+            status.setText(R.string.status_off)
             status.setBackgroundColor(Color.parseColor("#FFEBEE"))
         }
         val limit = Prefs.limitMinutes(this)
-        val usedMin = Prefs.usedToday(this) / 60_000
-        usage.text = if (limit > 0) "Сьогодні використано: $usedMin з $limit хв" else "Режим: повна заборона"
+        usage.text = if (limit > 0) {
+            getString(R.string.usage_limit, (Prefs.usedToday(this) / 60_000).toInt(), limit)
+        } else {
+            getString(R.string.usage_blocked)
+        }
     }
 
     private fun isServiceEnabled(): Boolean {

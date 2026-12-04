@@ -4,5 +4,5 @@
     <path android:strokeColor="#FFFFFF" android:strokeWidth="6"
         android:pathData="M54,33a21,21 0,1 1,-0.01 0z" />
     <path android:strokeColor="#FFFFFF" android:strokeWidth="6"
-        android:pathData="M39,39L69,69" />
+        android:pathData="M41.5,41.5L66.5,66.5" />
 </vector>

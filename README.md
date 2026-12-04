@@ -16,10 +16,16 @@ Android-додаток, який обмежує **Instagram Reels** і **YouTube
 - Час використання пишеться на диск не частіше ніж раз на 30 с.
 - Без сторонніх бібліотек, APK стиснутий R8.
 
+## Google Play
+
+Усе для публікації — у [`PLAY_SUBMISSION.md`](PLAY_SUBMISSION.md), політика — у [`PRIVACY_POLICY.md`](PRIVACY_POLICY.md),
+графіка — у `play-store/`.
+
 ## Як отримати APK
 
 Кожен push збирає APK у GitHub Actions: вкладка **Actions** → останній запуск **Build APK** →
 **Artifacts** → `ScrollStop-apk` (zip з `app-release.apk`).
+Для Google Play — артефакт `ScrollStop-play-bundle` (`app-release.aab`, з'являється після налаштування ключа, див. `PLAY_SUBMISSION.md`).
 
 ## Встановлення
 

@@ -8,6 +8,7 @@ object Prefs {
     const val KEY_INSTAGRAM = "block_instagram"
     const val KEY_YOUTUBE = "block_youtube"
     const val KEY_LIMIT = "limit_minutes"
+    private const val KEY_CONSENT = "accessibility_consent"
     private const val KEY_DAY = "usage_day"
     private const val KEY_USED = "usage_ms"
 
@@ -23,6 +24,10 @@ object Prefs {
     /** 0 means fully blocked. */
     fun limitMinutes(c: Context) = sp(c).getInt(KEY_LIMIT, 0)
     fun setLimitMinutes(c: Context, v: Int) = sp(c).edit().putInt(KEY_LIMIT, v).apply()
+
+    /** User accepted the in-app Accessibility disclosure (Google Play requirement). */
+    fun consent(c: Context) = sp(c).getBoolean(KEY_CONSENT, false)
+    fun setConsent(c: Context, v: Boolean) = sp(c).edit().putBoolean(KEY_CONSENT, v).apply()
 
     fun today(): String = LocalDate.now().toString()
 
