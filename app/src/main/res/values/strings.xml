@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ScrollStop</string>
+    <string name="service_label">ScrollStop — блокування Reels і Shorts</string>
+    <string name="service_description">Стежить, чи відкриті Instagram Reels або YouTube Shorts, і повертає назад, коли вони заборонені або денний ліміт вичерпано. Нічого не збирає і нікуди не надсилає.</string>
+</resources>
